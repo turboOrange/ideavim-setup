@@ -1,0 +1,50 @@
+" ========================
+"    LazyVim-like Vim in IntelliJ
+" ========================
+
+set clipboard+=unnamedplus
+set number
+set relativenumber
+set scrolloff=8
+set incsearch
+set ignorecase
+set smartcase
+
+" Leader
+let mapleader=" "
+
+" Save / Quit
+nnoremap <leader>w :w<CR>
+nnoremap <leader>q :q<CR>
+
+" Buffers (tabs in IntelliJ)
+nnoremap <leader>bn :action NewTab<CR>
+nnoremap <leader>bd :action CloseEditor<CR>
+nnoremap <leader>bo :action CloseOtherTabs<CR>
+
+" File tree
+nnoremap <leader>e :action ActivateProjectToolWindow<CR>
+
+" Fuzzy finding (like telescope)
+nnoremap <leader>ff :action SearchEverywhere<CR>
+nnoremap <leader>fb :action RecentFiles<CR>
+nnoremap <leader>fg :action FindInPath<CR>
+
+" Code actions / refactors
+nnoremap <leader>ca :action ShowIntentionActions<CR>
+nnoremap <leader>cr :action Refactorings.QuickListPopupAction<CR>
+
+" Run / Debug
+nnoremap <leader>rr :action Run<CR>
+nnoremap <leader>rd :action Debug<CR>
+
+" Terminal like LazyVim (toggle)
+nnoremap <leader>tt :action ActivateTerminalToolWindow<CR>
+
+" Surround
+Plug 'IdeaVimExtension'
+call plug#begin()
+call plug#end()
+
+" EasyMotion (IdeaVim-EasyMotion)
+map <leader>s <Plug>(easymotion-s)
